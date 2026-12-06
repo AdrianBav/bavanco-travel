@@ -16,7 +16,7 @@ class CaymanIslands2017Seeder extends Seeder
      *
      * @var  integer
      */
-    public $default_camera = 'EOS Rebel T6S';
+    public $default_camera = 'EOS Rebel T6s';
 
     /**
      * Album photographs.

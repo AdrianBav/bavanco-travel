@@ -21,6 +21,8 @@ Clone the **bavanco-travel** repository into a new directory.
 
 
 ### Composer
+This application requires PHP 8.3 or later and Laravel 13.
+
 The **composer.lock** file is used to list all the installed dependencies at a given time. On running **composer install** it looks for this file. If the command finds it, it will use the versions listed in this file - no matter how outdated! If there is no lock file, it will look for the newest versions of the required packages, generate a completely new composer.lock file, and proceed as usual.
 
     composer install --no-dev -o

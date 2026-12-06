@@ -56,7 +56,7 @@
                         <ul class="split-list">
                             @foreach ($camera_types as $camera_type)
                             <li>
-                                <strong>{{ str_plural($camera_type->name) }}</strong>
+                                <strong>{{ \Illuminate\Support\Str::plural($camera_type->name) }}</strong>
                                 <ul>
                                     @foreach ($camera_type->cameras as $camera)
                                     <li><strong>{{ $camera->full_name }}:</strong> {{ $camera->description }}</li>
