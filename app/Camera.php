@@ -3,7 +3,6 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class Camera extends Model
 {
@@ -61,6 +60,6 @@ class Camera extends Model
      */
     public function getImageAttribute($value)
     {
-        return Storage::url(sprintf('cameras/%s', $value));
+        return asset(sprintf('images/cameras/%s', $value));
     }
 }

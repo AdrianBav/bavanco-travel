@@ -109,13 +109,7 @@ When run on production, assets will be automatically minimized.
 
 
 ### Public Assets
-The gallery images are stored in the repository under `storage/app/public`: album thumbnails in `albums`, photographs in `albums/{album-slug}`, and camera images in `cameras`. The application generates image URLs using `FILESYSTEM_DISK`.
-
-Locally, use `FILESYSTEM_DISK=public`. Make the images accessible from the web by creating the symbolic link from `public/storage` to `storage/app/public`:
-
-    php artisan storage:link
-
-On Laravel Cloud, attach a **public** object storage bucket as the default disk and upload the images using the same paths. Laravel Cloud configures the disk and its public URL automatically; its disk may also be named `public`. Private buckets require temporary URLs and are not supported by these image links.
+Gallery images are stored in the repository under `public/images`: album thumbnails in `albums`, photographs in `albums/{album-slug}`, and camera images in `cameras`. They are served directly as public assets, independently of the filesystem disk.
 
 
 ## Copyright Notice
