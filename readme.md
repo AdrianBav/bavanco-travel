@@ -109,9 +109,9 @@ When run on production, assets will be automatically minimized.
 
 
 ### Public Assets
-The photographs for this project are not checked into the repository. Store album thumbnails in `albums`, photographs in `albums/{album-slug}`, and camera images in `cameras` on the default filesystem disk. The application generates image URLs using `FILESYSTEM_DISK`.
+The gallery images are stored in the repository under `storage/app/public`: album thumbnails in `albums`, photographs in `albums/{album-slug}`, and camera images in `cameras`. The application generates image URLs using `FILESYSTEM_DISK`.
 
-Locally, use `FILESYSTEM_DISK=public` and copy the images into `storage/app/public`. Make them accessible from the web by creating the symbolic link from `public/storage` to `storage/app/public`:
+Locally, use `FILESYSTEM_DISK=public`. Make the images accessible from the web by creating the symbolic link from `public/storage` to `storage/app/public`:
 
     php artisan storage:link
 
