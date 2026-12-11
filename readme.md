@@ -109,14 +109,13 @@ When run on production, assets will be automatically minimized.
 
 
 ### Public Assets
-The photographs for this project are not checked into the repository. These need to be copied to the server seperatly.
-To make them accessible from the web, you should create a symbolic link from **public/storage** to **storage/app/public.**
+The photographs for this project are not checked into the repository. Store album thumbnails in `albums`, photographs in `albums/{album-slug}`, and camera images in `cameras` on the default filesystem disk. The application generates image URLs using `FILESYSTEM_DISK`.
 
-To create the symbolic link, you may use the **storage:link** Artisan command:
+Locally, use `FILESYSTEM_DISK=public` and copy the images into `storage/app/public`. Make them accessible from the web by creating the symbolic link from `public/storage` to `storage/app/public`:
 
     php artisan storage:link
 
-Lastly, upload the public assets to **storage/app/public.**
+On Laravel Cloud, attach a **public** object storage bucket as the default disk and upload the images using the same paths. Laravel Cloud configures the disk and its public URL automatically; its disk may also be named `public`. Private buckets require temporary URLs and are not supported by these image links.
 
 
 ## Copyright Notice

@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Album extends Model
 {
@@ -41,6 +42,6 @@ class Album extends Model
      */
     public function getThumbnailAttribute()
     {
-        return asset(sprintf('storage/albums/%s.jpg', $this->slug));
+        return Storage::url(sprintf('albums/%s.jpg', $this->slug));
     }
 }

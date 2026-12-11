@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Photograph extends Model
 {
@@ -57,6 +58,6 @@ class Photograph extends Model
      */
     public function getPathAttribute()
     {
-        return asset(sprintf('storage/albums/%s/%s', $this->album->slug, $this->filename));
+        return Storage::url(sprintf('albums/%s/%s', $this->album->slug, $this->filename));
     }
 }
